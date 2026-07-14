@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#101a3e"/><stop offset="1" stop-color="#070b1a"/>
+  </linearGradient>
+  <linearGradient id="ln" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/>
+  </linearGradient>
+</defs>
+<rect width="400" height="300" fill="url(#bg)"/>
+<g stroke="url(#ln)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+<rect x="145" y="45" width="110" height="210" rx="10"/>
+<line x1="145" y1="125" x2="255" y2="125"/>
+<line x1="165" y1="80" x2="165" y2="105"/>
+<line x1="165" y1="150" x2="165" y2="195"/>
+
+</g>
+<text x="200" y="278" text-anchor="middle" fill="#9aa3b8"
+  font-family="Segoe UI, Arial, sans-serif" font-size="15" letter-spacing="2">REFRIGERATOR</text>
+</svg>

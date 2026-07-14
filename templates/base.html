@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ store_name }} — {{ store_tagline }}{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+  <header class="site-header">
+    <a class="brand" href="{% url 'store:home' %}">
+      <span class="brand-check">✓</span>
+      <span class="brand-text"><b>AWAD</b> HOME</span>
+      <span class="brand-sub">Samsung Authorized Store</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      {% for cat in nav_categories %}
+        <a href="{{ cat.get_absolute_url }}"
+           class="nav-link {% if request.resolver_match.kwargs.slug == cat.slug %}active{% endif %}">
+          <span class="nav-icon">{{ cat.icon }}</span>{{ cat.name }}
+        </a>
+      {% endfor %}
+    </nav>
+
+    <div class="header-actions">
+      <form class="search-form" action="{% url 'store:search' %}" method="get">
+        <input type="search" name="q" placeholder="Search products…"
+               value="{{ request.GET.q|default:'' }}" aria-label="Search products">
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+      <a class="insta-link" href="{{ instagram_url }}" target="_blank" rel="noopener"
+         aria-label="AWAD HOME on Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+          <circle cx="12" cy="12" r="4.5"/>
+          <circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <button class="kiosk-btn" id="kioskBtn" title="Full screen (showroom mode)">⛶</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-check">✓</span>
+        <span><b>AWAD</b> HOME</span>
+        <p>Samsung Authorized Store — TVs, refrigerators, soundbars, washing
+        machines, microwaves, vacuums &amp; air conditioners.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Products</h4>
+        {% for cat in nav_categories %}
+          <a href="{{ cat.get_absolute_url }}">{{ cat.name }}</a>
+        {% endfor %}
+      </div>
+      <div class="footer-social">
+        <h4>Follow us</h4>
+        <a href="{{ instagram_url }}" target="_blank" rel="noopener">
+          Instagram — @awad__home
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">© {% now "Y" %} AWAD HOME · Samsung Authorized Store</div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

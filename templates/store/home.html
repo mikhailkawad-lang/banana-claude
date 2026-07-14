@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<!-- ============ 3D HERO ============ -->
+<section class="hero">
+  <canvas id="hero3d" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <p class="hero-kicker">Samsung Authorized Store</p>
+    <h1><span class="grad">AWAD</span> HOME</h1>
+    <p class="hero-sub">
+      Experience the full Samsung home lineup — Neo QLED TVs, Bespoke
+      refrigerators, Q-series soundbars, AI washing machines and more.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#categories">Explore products</a>
+      <a class="btn btn-ghost" href="{{ instagram_url }}" target="_blank" rel="noopener">
+        Follow @awad__home
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">▼</div>
+</section>
+
+<!-- ============ CATEGORY GRID ============ -->
+<section class="section" id="categories">
+  <h2 class="section-title">Shop by <span class="grad">Category</span></h2>
+  <div class="category-grid">
+    {% for cat in categories %}
+      <a class="category-card tilt" href="{{ cat.get_absolute_url }}">
+        <div class="category-icon">{{ cat.icon }}</div>
+        <h3>{{ cat.name }}</h3>
+        <p>{{ cat.tagline }}</p>
+        <span class="category-count">{{ cat.products.count }} product{{ cat.products.count|pluralize }}</span>
+      </a>
+    {% empty %}
+      <p class="empty-note">No categories yet — add them in the
+        <a href="/admin/">admin panel</a>.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS ============ -->
+{% if featured_products %}
+<section class="section section-alt">
+  <h2 class="section-title">Featured <span class="grad">Products</span></h2>
+  <div class="product-grid">
+    {% for product in featured_products %}
+      {% include "store/_product_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- ============ STORE STRIP ============ -->
+<section class="visit-strip">
+  <div>
+    <h2>Visit our showroom</h2>
+    <p>See every product live, get expert advice from our team, and enjoy
+    official Samsung warranty on everything we sell.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ instagram_url }}" target="_blank" rel="noopener">
+    DM us on Instagram
+  </a>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/three.min.js' %}"></script>
+<script src="{% static 'js/hero3d.js' %}"></script>
+{% endblock %}
