@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Search — {{ store_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <span class="page-hero-icon">⌕</span>
+    <h1>Search results</h1>
+    {% if query %}<p>“{{ query }}” — {{ products|length }} result{{ products|length|pluralize }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="section">
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}
+        {% include "store/_product_card.html" %}
+      {% endfor %}
+    </div>
+  {% elif query %}
+    <p class="empty-note">Nothing found for “{{ query }}”. Try a model number
+      like <em>Q8FA</em> or a word like <em>fridge</em>.</p>
+  {% else %}
+    <p class="empty-note">Type something in the search box above.</p>
+  {% endif %}
+</section>
+{% endblock %}

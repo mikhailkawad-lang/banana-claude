@@ -1,0 +1,21 @@
+{% load humanize %}
+<a class="product-card tilt" href="{{ product.get_absolute_url }}">
+  <div class="product-media">
+    <img src="{{ product.main_image_url }}" alt="{{ product.name }}" loading="lazy">
+    {% if product.discount_percent %}
+      <span class="badge badge-sale">-{{ product.discount_percent }}%</span>
+    {% endif %}
+    <span class="badge badge-stock badge-{{ product.stock_status }}">{{ product.stock_label }}</span>
+  </div>
+  <div class="product-info">
+    <span class="product-cat">{{ product.category.name }}</span>
+    <h3>{{ product.name }}</h3>
+    {% if product.model_number %}<span class="product-model">{{ product.model_number }}</span>{% endif %}
+    <div class="product-price">
+      <span class="price">{{ product.price|floatformat:0|intcomma }} <small>{{ currency }}</small></span>
+      {% if product.old_price %}
+        <span class="old-price">{{ product.old_price|floatformat:0|intcomma }}</span>
+      {% endif %}
+    </div>
+  </div>
+</a>

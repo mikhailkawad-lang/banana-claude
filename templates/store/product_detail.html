@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}{{ product.name }} — {{ store_name }}{% endblock %}
+
+{% block content %}
+<section class="section product-detail">
+  <nav class="breadcrumbs">
+    <a href="{% url 'store:home' %}">Home</a> ›
+    <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a> ›
+    <span>{{ product.name }}</span>
+  </nav>
+
+  <div class="detail-layout">
+    <!-- Gallery -->
+    <div class="detail-gallery">
+      <div class="gallery-stage tilt-deep" id="galleryStage">
+        <img id="galleryMain" src="{{ product.main_image_url }}" alt="{{ product.name }}">
+        {% if product.discount_percent %}
+          <span class="badge badge-sale">-{{ product.discount_percent }}%</span>
+        {% endif %}
+      </div>
+      {% if product.images.count > 1 %}
+        <div class="gallery-thumbs">
+          {% for img in product.images.all %}
+            <button class="thumb {% if forloop.first %}active{% endif %}"
+                    data-src="{{ img.image.url }}">
+              <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:product.name }}">
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Info -->
+    <div class="detail-info">
+      <span class="product-cat">{{ product.category.name }}</span>
+      <h1>{{ product.name }}</h1>
+      {% if product.model_number %}
+        <p class="product-model">Model: {{ product.model_number }}</p>
+      {% endif %}
+
+      <div class="detail-price">
+        <span class="price">{{ product.price|floatformat:0|intcomma }} <small>{{ currency }}</small></span>
+        {% if product.old_price %}
+          <span class="old-price">{{ product.old_price|floatformat:0|intcomma }} {{ currency }}</span>
+        {% endif %}
+      </div>
+
+      <span class="badge badge-stock badge-{{ product.stock_status }} badge-lg">
+        {{ product.stock_label }}{% if product.stock_status != 'out' %} · {{ product.stock_quantity }} available{% endif %}
+      </span>
+
+      {% if product.short_description %}
+        <p class="detail-pitch">{{ product.short_description }}</p>
+      {% endif %}
+      {% if product.description %}
+        <div class="detail-desc">{{ product.description|linebreaks }}</div>
+      {% endif %}
+
+      <a class="btn btn-primary" href="{{ instagram_url }}" target="_blank" rel="noopener">
+        Ask about this product
+      </a>
+    </div>
+  </div>
+
+  <!-- Specifications -->
+  {% if spec_groups %}
+    <div class="spec-section">
+      <h2 class="section-title">Specifications</h2>
+      {% for group, specs in spec_groups.items %}
+        <div class="spec-group">
+          <h3>{{ group }}</h3>
+          <table class="spec-table">
+            {% for spec in specs %}
+              <tr><th>{{ spec.name }}</th><td>{{ spec.value }}</td></tr>
+            {% endfor %}
+          </table>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Related -->
+  {% if related_products %}
+    <div class="related-section">
+      <h2 class="section-title">More {{ product.category.name }}</h2>
+      <div class="product-grid">
+        {% for product in related_products %}
+          {% include "store/_product_card.html" %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
